@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello AppController!{% endblock %}
+
+{% block body %}
+<a href="{{ path('app_logout') }}">Logout</a>
+    <h1>Welcome, {{ app.user.email }} to the Homepage</h1>
+    
+{% endblock %}
