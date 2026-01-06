@@ -7,7 +7,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 
 class User1Type extends AbstractType
 {
@@ -15,24 +15,30 @@ class User1Type extends AbstractType
     {
         $builder
             ->add('email')
-            ->add('roles')
-            ->add('password')
-            ->add('isVerified')
             ->add('roles', ChoiceType::class, [
-                'choices' => [
+                'choices'  => [
                     'User' => 'ROLE_USER',
                     'Admin' => 'ROLE_ADMIN',
                 ],
                 'multiple' => true,
                 'expanded' => true, // checkboxes
-])
-        ;
+            ])
+            ->add('isVerified');
+
+        // Add password field only when creating a new user
+        if (!$options['is_edit']) {
+            $builder->add('plainPassword', PasswordType::class, [
+                'mapped' => false,
+                'required' => true,
+            ]);
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => User::class,
+            'is_edit' => false, // default to create mode
         ]);
     }
 }

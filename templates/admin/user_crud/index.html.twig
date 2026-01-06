@@ -20,7 +20,6 @@
                             <th>ID</th>
                             <th>Email</th>
                             <th>Roles</th>
-                            <th>Password</th>
                             <th>Verified</th>
                             <th>Actions</th>
                         </tr>
@@ -30,8 +29,13 @@
                         <tr>
                             <td>{{ user.id }}</td>
                             <td>{{ user.email }}</td>
-                            <td>{{ user.roles ? user.roles|json_encode : '' }}</td>
-                            <td>{{ user.password }}</td>
+                            <td>
+                                {% if 'ROLE_ADMIN' in user.roles %}
+                                    ROLE_ADMIN
+                                {% else %}
+                                    ROLE_USER
+                                {% endif %}
+                            </td>
                             <td>
                                 {% if user.isVerified %}
                                     <span class="badge bg-success">Yes</span>
