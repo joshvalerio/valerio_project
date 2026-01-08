@@ -9,8 +9,9 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h1 class="h3">Users</h1>
                 <a href="{{ path('app_admin_user_crud_new') }}" class="btn btn-success">
-                    <i class="bi bi-person-plus-fill"></i> Create New User
-                </a>
+                    <i class="bi bi-person-plus-fill"></i> Create New User</a>
+                <br>
+                <a href="{{ path('app_logout') }}" class="btn btn-danger">Logout</a>
             </div>
 
             <div class="table-responsive">
@@ -19,6 +20,7 @@
                         <tr>
                             <th>ID</th>
                             <th>Email</th>
+                            <th>Username</th>
                             <th>Roles</th>
                             <th>Verified</th>
                             <th>Actions</th>
@@ -29,13 +31,16 @@
                         <tr>
                             <td>{{ user.id }}</td>
                             <td>{{ user.email }}</td>
+                            <td>{{ user.username }}</td>
                             <td>
-                                {% if 'ROLE_ADMIN' in user.roles %}
-                                    ROLE_ADMIN
-                                {% else %}
-                                    ROLE_USER
-                                {% endif %}
+                            {% if 'ROLE_ADMIN' in user.roles %}
+                                ROLE_ADMIN
+                            {% else %}
+                                ROLE_USER
+                            {% endif %}
                             </td>
+
+
                             <td>
                                 {% if user.isVerified %}
                                     <span class="badge bg-success">Yes</span>

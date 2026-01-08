@@ -34,6 +34,8 @@ final class UserCrudController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $selectedRole = $form->get('roles')->getData();
+            $user->setRoles([$selectedRole]);
 
         $hashedPassword = $passwordHasher->hashPassword(
             $user,
@@ -69,8 +71,6 @@ final class UserCrudController extends AbstractController
             'is_edit' => true,
         ]);
 
-
-        $form = $this->createForm(User1Type::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -78,7 +78,7 @@ final class UserCrudController extends AbstractController
 
             return $this->redirectToRoute('app_admin_user_crud_index', [], Response::HTTP_SEE_OTHER);
         }
-
+        
         return $this->render('admin/user_crud/edit.html.twig', [
             'user' => $user,
             'form' => $form,

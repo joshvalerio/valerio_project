@@ -27,7 +27,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var list<string> The user roles
      */
-    #[ORM\Column]
+    #[ORM\Column(type: 'json')]
     private array $roles = [];
 
     /**
@@ -72,14 +72,30 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @see UserInterface
      */
-    public function getRoles(): array
-    {
-        $roles = $this->roles;
-        // guarantee every user at least has ROLE_USER
-        $roles[] = 'ROLE_USER';
+public function getRoles(): array
+{
+    $roles = $this->roles;
 
-        return array_unique($roles);
+    if (!is_array($roles)) {
+        $roles = [$roles];
     }
+
+    $flat = [];
+    foreach ($roles as $r) {
+        if (is_array($r)) {
+            foreach ($r as $rr) {
+                $flat[] = $rr;
+            }
+        } else {
+            $flat[] = $r;
+        }
+    }
+
+    $flat[] = 'ROLE_USER';
+
+    return array_values(array_unique($flat));
+}
+
 
     /**
      * @param list<string> $roles
